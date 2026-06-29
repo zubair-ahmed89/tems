@@ -38,4 +38,10 @@ class ComplaintController extends Controller
 
         return redirect()->back()->with('success', 'Complaint Created Successfully');
     }
+    public function index()
+{
+    $complaints = Complaint::with('user', 'exchange')->get();
+
+    return view('admin.complaints', compact('complaints'));
+}
 }

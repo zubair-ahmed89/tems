@@ -24,4 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+Route::get('/admin/complaints', [ComplaintController::class, 'index'])
+    ->name('admin.complaints');
+
 require __DIR__.'/auth.php';
