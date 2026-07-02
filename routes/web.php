@@ -25,6 +25,13 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::get('/admin/complaints', [ComplaintController::class, 'index'])
-    ->name('admin.complaints');
+    ->name('admin.complaints.index');
+
+Route::get('/admin/complaints/{id}/edit', [ComplaintController::class, 'edit'])
+->name('admin.complaints.edit');
+
+Route::put('/admin/complaints/{id}', [ComplaintController::class, 'update'])
+->name('admin.complaints.update');
+
 
 require __DIR__.'/auth.php';

@@ -22,4 +22,8 @@
     </select>
 
     <button type="submit">Submit Complaint</button>
+    <a href="{{ route('admin.complaints.edit', $complaint->id) }}" 
+class="bg-blue-500 text-white px-3 py-1 rounded">
+Edit </a>
+
 </form>

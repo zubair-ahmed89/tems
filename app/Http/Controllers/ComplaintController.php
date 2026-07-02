@@ -44,4 +44,28 @@ class ComplaintController extends Controller
 
     return view('admin.complaints', compact('complaints'));
 }
+
+public function edit($id)
+{
+$complaint = Complaint::findOrFail($id);
+return view('admin.complaints.edit', compact('complaint'));
+}
+
+public function update(Request $request, $id)
+{
+$request->validate([
+'status' => 'required'
+]);
+
+$complaint = Complaint::findOrFail($id);
+
+$complaint->update([
+    'status' => $request->status
+]);
+
+return redirect()->route('admin.complaints.index')
+                 ->with('success', 'Complaint status updated successfully.');
+
+}
+
 }
