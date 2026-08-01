@@ -1,13 +1,80 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Complaint;
+use Illuminate\Support\Facades\Auth;
 
 use Illuminate\Http\Request;
 
 class EngineerController extends Controller
 {
-     public function dashboard()
+    // Dashboard
+    public function dashboard()
     {
         return view('engineer.dashboard');
     }
+
+
+    // Single Complaint Detail
+    
+
+    // Change Complaint Status
+   // Change Complaint Status
+public function updateStatus(Request $request, $id)
+{
+    $complaint = Complaint::where('id', $id)
+        ->where('assigned_to', auth()->id())
+        ->firstOrFail();
+
+
+    $request->validate([
+        'status' => 'required|in:assigned,in_progress,resolved',
+        'remarks' => 'nullable|string',
+    ]);
+
+
+    $complaint->update([
+        'status' => $request->status,
+        'remarks' => $request->remarks,
+    ]);
+
+
+    return redirect()
+        ->route('engineer.complaints.show', $complaint->id)
+        ->with('success', 'Complaint status updated successfully');
+}
+    // Assigned Technicians
+    public function technicians()
+    {
+
+    }
+
+    // Assign Complaint to Technician
+    public function assignTechnician(Request $request, $id)
+    {
+
+    }
+
+    // Engineer Profile
+    public function profile()
+    {
+
+    }
+
+    public function complaints()
+{
+    $complaints = Complaint::where('assigned_to', Auth::id())->get();
+
+    return view('engineer.complaints', compact('complaints'));
+}
+
+public function show($id)
+{
+    $complaint = Complaint::where('id', $id)
+        ->where('assigned_to', auth()->id())
+        ->firstOrFail();
+
+    return view('engineer.complaint_show', compact('complaint'));
+}
+
 }

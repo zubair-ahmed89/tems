@@ -46,4 +46,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+public function assignedComplaints()
+{
+    return $this->hasMany(Complaint::class, 'assigned_to');
 }
+    }

@@ -7,7 +7,8 @@ use Illuminate\Http\Request;
 
 class RoleMiddleware
 {
-    public function handle(Request $request, Closure $next, ...$roles)
+   
+public function handle(Request $request, Closure $next, ...$roles)
     {
         if (!auth()->check()) {
             return redirect('/login');

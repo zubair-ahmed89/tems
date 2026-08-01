@@ -1,11 +1,11 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('content')
 
 <div class="container">
     <h2>All Complaints</h2>
 
-```
+
 @if(session('success'))
     <div>
         {{ session('success') }}
@@ -43,7 +43,7 @@
         @endforeach
     </tbody>
 </table>
-```
+
 
 </div>
 @endsection

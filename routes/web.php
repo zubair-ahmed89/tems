@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ComplaintController;
+use App\Http\Controllers\EngineerController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,20 +19,39 @@ Route::middleware('auth')->group(function () {
     Route::get('/complaints/create', [ComplaintController::class, 'create'])->name('complaints.create');
     Route::post('/complaints/store', [ComplaintController::class, 'store'])->name('complaints.store');
 
+    // Admin Routes (Protected)
+    Route::middleware('role:admin')->prefix('admin')->group(function () {
+
+        Route::get('/complaints', [ComplaintController::class, 'index'])
+            ->name('admin.complaints.index');
+
+        Route::get('/complaints/{id}/edit', [ComplaintController::class, 'edit'])
+            ->name('admin.complaints.edit');
+
+        Route::put('/complaints/{id}', [ComplaintController::class, 'update'])
+            ->name('admin.complaints.update');
+    });
+
+    // Engineer Routes
+Route::middleware('role:engineer')->prefix('engineer')->group(function () {
+
+    Route::get('/dashboard', [EngineerController::class, 'dashboard'])
+        ->name('engineer.dashboard');
+
+        Route::get('/complaints', [EngineerController::class, 'complaints'])
+    ->name('engineer.complaints');
+
+    Route::get('/complaints/{id}', [EngineerController::class, 'show'])
+    ->name('engineer.complaints.show');
+
+    Route::put('/complaints/{id}/update-status', [EngineerController::class, 'updateStatus'])
+    ->name('engineer.complaints.updateStatus');
+});
+
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
-
-Route::get('/admin/complaints', [ComplaintController::class, 'index'])
-    ->name('admin.complaints.index');
-
-Route::get('/admin/complaints/{id}/edit', [ComplaintController::class, 'edit'])
-->name('admin.complaints.edit');
-
-Route::put('/admin/complaints/{id}', [ComplaintController::class, 'update'])
-->name('admin.complaints.update');
-
 
 require __DIR__.'/auth.php';
