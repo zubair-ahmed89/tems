@@ -36,6 +36,7 @@ public function updateStatus(Request $request, $id)
     $complaint->update([
         'status' => $request->status,
         'remarks' => $request->remarks,
+        'resolved_at' => $request->status === 'resolved' ? now() : null,
     ]);
 
 

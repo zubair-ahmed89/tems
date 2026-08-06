@@ -21,6 +21,7 @@ class Complaint extends Model
         'assigned_to',
         'resolved_at',
         'remarks',
+        'technician_id',
     ];
 
     // 👤 Complaint belongs to User
@@ -40,6 +41,11 @@ class Complaint extends Model
     {
         return $this->belongsTo(User::class, 'assigned_to');
     }
+
+    public function technician()
+{
+    return $this->belongsTo(User::class, 'technician_id');
+}
 
  
 

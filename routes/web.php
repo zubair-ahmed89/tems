@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\EngineerController;
-
+use App\Http\Controllers\TechnicianController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -46,6 +46,14 @@ Route::middleware('role:engineer')->prefix('engineer')->group(function () {
 
     Route::put('/complaints/{id}/update-status', [EngineerController::class, 'updateStatus'])
     ->name('engineer.complaints.updateStatus');
+});
+
+// Technician Routes
+Route::middleware('role:technician')->prefix('technician')->group(function () {
+
+    Route::get('/dashboard', [TechnicianController::class, 'dashboard'])
+        ->name('technician.dashboard');
+
 });
 
     // Profile
