@@ -82,6 +82,22 @@
         @csrf
         @method('PUT')
 
+        <div class="mb-3">
+    <label class="form-label">
+        Assign Technician
+    </label>
+
+    <select name="technician_id" class="form-control">
+        <option value="">Select Technician</option>
+
+        @foreach($technicians as $technician)
+            <option value="{{ $technician->id }}"
+                {{ $complaint->technician_id == $technician->id ? 'selected' : '' }}>
+                {{ $technician->name }}
+            </option>
+        @endforeach
+    </select>
+</div>
 
         <div class="mb-3">
 

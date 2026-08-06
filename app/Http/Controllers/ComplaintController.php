@@ -53,10 +53,10 @@ public function edit($id)
 
     // Sirf Engineer users fetch karo
     $engineers = User::where('role', 'engineer')->get();
-    $technicians = User::where('role', 'technician')->get();
+    
 
     // Dono variables view me bhejo
-    return view('admin.complaints.edit', compact('complaint', 'engineers','technicians'));
+    return view('admin.complaints.edit', compact('complaint', 'engineers',));
 }
 
 public function update(Request $request, $id)
@@ -64,7 +64,7 @@ public function update(Request $request, $id)
     $request->validate([
         'status' => 'required|in:pending,assigned,in_progress,resolved,closed',
         'assigned_to' => 'nullable|exists:users,id',
-        'technician_id' => 'nullable|exists:users,id',
+        
         'remarks' => 'nullable|string',
     ]);
 
@@ -73,7 +73,7 @@ public function update(Request $request, $id)
     $complaint->update([
     'status' => $request->status,
     'assigned_to' => $request->assigned_to,
-     'technician_id' => $request->technician_id,
+     
     'remarks' => $request->remarks,
     'resolved_at' => $request->status == 'resolved'
                         ? now()

@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Complaint;
 use Illuminate\Support\Facades\Auth;
-
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class EngineerController extends Controller
@@ -30,12 +30,14 @@ public function updateStatus(Request $request, $id)
     $request->validate([
         'status' => 'required|in:assigned,in_progress,resolved',
         'remarks' => 'nullable|string',
+         'technician_id' => 'nullable|exists:users,id',
     ]);
 
 
     $complaint->update([
         'status' => $request->status,
         'remarks' => $request->remarks,
+        'technician_id' => $request->technician_id,
         'resolved_at' => $request->status === 'resolved' ? now() : null,
     ]);
 
@@ -69,13 +71,14 @@ public function updateStatus(Request $request, $id)
     return view('engineer.complaints', compact('complaints'));
 }
 
+
 public function show($id)
 {
-    $complaint = Complaint::where('id', $id)
-        ->where('assigned_to', auth()->id())
-        ->firstOrFail();
+    $complaint = Complaint::where('assigned_to', Auth::id())
+        ->findOrFail($id);
 
-    return view('engineer.complaint_show', compact('complaint'));
+    $technicians = User::where('role', 'technician')->get();
+
+    return view('engineer.complaint_show', compact('complaint', 'technicians'));
 }
-
 }
