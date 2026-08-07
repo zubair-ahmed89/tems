@@ -53,6 +53,11 @@ Route::middleware('role:technician')->prefix('technician')->group(function () {
 
     Route::get('/dashboard', [TechnicianController::class, 'dashboard'])
         ->name('technician.dashboard');
+     Route::get('/complaints/{id}', [TechnicianController::class, 'show'])
+        ->name('technician.complaints.show');
+
+    Route::put('/complaints/{id}/status', [TechnicianController::class, 'updateStatus'])
+    ->name('technician.complaints.update-status');
 
 });
 
