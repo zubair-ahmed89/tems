@@ -10,10 +10,11 @@ class EngineerController extends Controller
 {
     // Dashboard
     public function dashboard()
-    {
-        return view('engineer.dashboard');
-    }
+{
+    $complaints = Complaint::where('assigned_to', Auth::id())->get();
 
+    return view('engineer.dashboard', compact('complaints'));
+}
 
     // Single Complaint Detail
     

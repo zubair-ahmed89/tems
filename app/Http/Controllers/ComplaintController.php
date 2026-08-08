@@ -34,7 +34,7 @@ class ComplaintController extends Controller
             'issue_type' => $request->issue_type,
             'description' => $request->description,
             'priority' => $request->priority,
-            'status' => 'Pending',
+            'status' => 'pending',
         ]);
 
         return redirect()->back()->with('success', 'Complaint Created Successfully');
