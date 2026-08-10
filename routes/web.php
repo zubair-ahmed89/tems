@@ -20,7 +20,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/complaints/store', [ComplaintController::class, 'store'])->name('complaints.store');
 
     // Admin Routes (Protected)
+
+    
+
     Route::middleware('role:admin')->prefix('admin')->group(function () {
+
+         Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    })->name('admin.dashboard');
 
         Route::get('/complaints', [ComplaintController::class, 'index'])
             ->name('admin.complaints.index');

@@ -32,7 +32,7 @@ class AuthenticatedSessionController extends Controller
 
     switch ($user->role) {
         case 'admin':
-            return redirect()->route('admin.complaints.index');
+            return redirect()->route('admin.dashboard');
 
         case 'engineer':
             return redirect()->route('engineer.dashboard');
