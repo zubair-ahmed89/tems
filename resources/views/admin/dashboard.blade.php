@@ -32,7 +32,7 @@
                 </p>
 
                 <h2 class="text-3xl font-bold text-gray-800 mt-2">
-                    0
+                     {{ $users }}
                 </h2>
 
                 <p class="text-xs text-gray-400 mt-2">
@@ -65,7 +65,7 @@
                 </p>
 
                 <h2 class="text-3xl font-bold text-gray-800 mt-2">
-                    0
+                     {{ $complaints }}
                 </h2>
 
                 <p class="text-xs text-gray-400 mt-2">
@@ -98,7 +98,7 @@
                 </p>
 
                 <h2 class="text-3xl font-bold text-gray-800 mt-2">
-                    0
+                    {{ $exchanges }}
                 </h2>
 
                 <p class="text-xs text-gray-400 mt-2">

@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ComplaintController;
 use App\Http\Controllers\EngineerController;
 use App\Http\Controllers\TechnicianController;
+use App\Http\Controllers\AdminDashboardController;
 Route::get('/', function () {
     return view('welcome');
 });
@@ -24,10 +25,8 @@ Route::middleware('auth')->group(function () {
     
 
     Route::middleware('role:admin')->prefix('admin')->group(function () {
-
-         Route::get('/dashboard', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+        Route::get('/dashboard', [AdminDashboardController::class, 'index'])
+    ->name('admin.dashboard');
 
         Route::get('/complaints', [ComplaintController::class, 'index'])
             ->name('admin.complaints.index');
