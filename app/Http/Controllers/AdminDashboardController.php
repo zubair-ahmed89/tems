@@ -15,6 +15,16 @@ class AdminDashboardController extends Controller
         $complaints = Complaint::count();
         $exchanges = Exchange::count();
 
-        return view('admin.dashboard', compact('users', 'complaints', 'exchanges'));
+        $recentComplaints = Complaint::with(['user', 'exchange'])
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'users',
+            'complaints',
+            'exchanges',
+            'recentComplaints'
+        ));
     }
 }
